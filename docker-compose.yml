@@ -1,0 +1,35 @@
+services:
+  webapp:
+    build: ./app
+    container_name: scenario75-webapp
+    ports:
+      - "3075:3075"
+    volumes:
+      - scenario75-logs:/opt/admin/logs
+    networks:
+      - scenario75-net
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    restart: unless-stopped
+
+  blue-team-ssh:
+    build: ./ssh
+    container_name: scenario75-blue-ssh
+    ports:
+      - "2275:22"
+    volumes:
+      - scenario75-logs:/opt/admin/logs:ro
+    networks:
+      - scenario75-net
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    restart: unless-stopped
+
+volumes:
+  scenario75-logs:
+
+networks:
+  scenario75-net:
+    driver: bridge
